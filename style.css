@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap');
 :root {
   --ink: #171512;
   --ink-soft: #39352f;
@@ -26,7 +27,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "Inter", Arial, sans-serif;
+  font-family: "EB Garamond", serif;
   color: var(--ink);
   background: var(--paper);
   line-height: 1.75;
@@ -78,7 +79,7 @@ textarea {
 }
 
 .logo {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "EB Garamond", serif;
   font-size: 1.9rem;
   font-weight: 700;
   line-height: 1;
@@ -161,7 +162,7 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "EB Garamond", serif;
   font-weight: 600;
   text-wrap: balance;
 }
