@@ -10,15 +10,15 @@
   <meta name="author" content="Gustavo Long">
   <link rel="canonical" href="https://gustavolong.com/">
 
-
-  
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap');
+
     :root {
       --text: #111313;
-      --muted: #4d5354;
-      --line: #b8c0c1;
-      --accent: #5f7074;
+      --muted: #566061;
+      --accent: #617478;
+      --paper: #f5f3ee;
+      --paper-soft: #efede7;
       --max-width: 900px;
     }
 
@@ -32,31 +32,11 @@
 
     body {
       margin: 0;
-      isolation: isolate;
-      background: #fff;
+      background: var(--paper);
       color: var(--text);
       font-family: "Inter", Arial, sans-serif;
       font-size: 17px;
       line-height: 1.55;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background: url("fondo.jpg") center center / cover no-repeat;
-      filter: grayscale(.85) contrast(1.08) brightness(.92);
-      pointer-events: none;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: rgba(255, 255, 255, .83);
-      pointer-events: none;
     }
 
     a {
@@ -77,7 +57,7 @@
     }
 
     .site-header {
-      border-bottom: 1px solid var(--line);
+      background: transparent;
     }
 
     .header-inner {
@@ -107,7 +87,57 @@
     }
 
     .intro {
+      position: relative;
       padding: 42px 0 34px;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .intro-lines,
+    .bio-lines,
+    .contact-lines {
+      position: absolute;
+      pointer-events: none;
+      opacity: .72;
+    }
+
+    .intro-lines {
+      top: 8px;
+      right: -60px;
+      width: 240px;
+      height: 220px;
+    }
+
+    .bio-lines {
+      top: 10px;
+      right: -48px;
+      width: 190px;
+      height: 180px;
+      opacity: .58;
+    }
+
+    .contact-lines {
+      top: 6px;
+      right: -42px;
+      width: 220px;
+      height: 170px;
+      opacity: .6;
+    }
+
+    .ballet-main {
+      fill: none;
+      stroke: rgba(97, 116, 120, .36);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ballet-soft {
+      fill: none;
+      stroke: rgba(97, 116, 120, .22);
+      stroke-width: 1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .location {
@@ -157,6 +187,7 @@
       border-radius: 50%;
       color: #161919;
       text-decoration: none;
+      background: rgba(255,255,255,.42);
     }
 
     .social-link:hover {
@@ -179,14 +210,14 @@
 
     .section,
     .contact-section {
+      position: relative;
       padding: 34px 0 38px;
-      border-top: 1px solid var(--line);
     }
 
     .section-title {
       margin: 0 0 16px;
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--accent);
+      padding-bottom: 0;
+      border-bottom: 0;
       font-size: 23px;
       line-height: 1.1;
       font-weight: 400;
@@ -202,6 +233,14 @@
 
     .bio p {
       margin: 0 0 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-intro {
+      margin: 0 0 15px;
+      position: relative;
+      z-index: 1;
     }
 
     .lead {
@@ -209,13 +248,11 @@
       line-height: 1.5;
     }
 
-    .contact-intro {
-      margin: 0 0 15px;
-    }
-
     .contact-form {
       margin-top: 14px;
       width: 100%;
+      position: relative;
+      z-index: 1;
     }
 
     .field {
@@ -234,7 +271,7 @@
       padding: 9px 10px;
       border: 1px solid #909b9d;
       border-radius: 0;
-      background: #fff;
+      background: rgba(255,255,255,.78);
       color: var(--text);
       font-family: "Inter", Arial, sans-serif;
       font-size: 16px;
@@ -244,6 +281,7 @@
     textarea:focus {
       outline: 1px solid var(--accent);
       border-color: var(--accent);
+      background: #fff;
     }
 
     textarea {
@@ -252,7 +290,7 @@
 
     button {
       border: 1px solid #3f4749;
-      background: #fff;
+      background: transparent;
       color: #222627;
       padding: 7px 14px;
       font-family: "Inter", Arial, sans-serif;
@@ -268,7 +306,6 @@
 
     footer {
       padding: 17px 0 24px;
-      border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 13px;
     }
@@ -292,10 +329,6 @@
         font-size: 16px;
       }
 
-      body::after {
-        background: rgba(255, 255, 255, .87);
-      }
-
       .header-inner,
       .container {
         width: calc(100% - 24px);
@@ -313,18 +346,25 @@
       .contact-section {
         padding: 30px 0 34px;
       }
+
+      .intro-lines {
+        width: 150px;
+        right: -38px;
+        top: 18px;
+      }
+
+      .bio-lines,
+      .contact-lines {
+        width: 120px;
+        right: -24px;
+      }
     }
-/* REDES SOCIALES OCULTAS TEMPORALMENTE
-   Borrar esta regla para volver a mostrarlas. */
-.social-links {
-  display: none !important;
-}
 
-
-
-
-
-    
+    /* REDES SOCIALES OCULTAS TEMPORALMENTE
+       Borrar esta regla para volver a mostrarlas. */
+    .social-links {
+      display: none !important;
+    }
   </style>
 
   <script
@@ -332,7 +372,6 @@
     data-id="fda67007-2c7e-4d8d-8a5f-29d284019551"
     data-utcoffset="-4">
   </script>
-
 </head>
 
 <body>
@@ -349,6 +388,11 @@
 
   <main id="top">
     <section class="intro">
+      <svg class="intro-lines" viewBox="0 0 240 220" aria-hidden="true" focusable="false">
+        <path class="ballet-main" d="M213 10c-38 28-67 62-81 102-13 38-21 79-58 101-20 12-43 14-64 6" />
+        <path class="ballet-soft" d="M230 67c-35 10-65 28-87 52-22 24-39 56-72 70" />
+      </svg>
+
       <div class="container">
         <p class="location">Montréal · Québec</p>
         <h1>Gustavo Long</h1>
@@ -411,6 +455,11 @@
     </section>
 
     <section id="biographie" class="section">
+      <svg class="bio-lines" viewBox="0 0 190 180" aria-hidden="true" focusable="false">
+        <path class="ballet-main" d="M162 8c-27 22-45 47-52 79-8 33-16 67-49 83-14 7-32 9-51 3" />
+        <path class="ballet-soft" d="M184 56c-27 8-50 22-67 41-19 21-30 48-57 60" />
+      </svg>
+
       <div class="container bio">
         <h2 class="section-title">Biographie</h2>
 
@@ -419,8 +468,8 @@
         </p>
 
         <p>
-          Il est titulaire d’un D.E.C. en danse-interprétation et d’un baccalauréat (<em>Licenciado</em>) en composition chorégraphique de l’Institut universitaire national des arts (IUNA), en Argentine. Son mémoire de fin d’études, <em>Le rôle du chorégraphe aujourd’hui</em>, obtient la note maximale de 10/10, décernée à l’unanimité du jury. Il est également titulaire d’un post-baccalauréat (<em>Profesor</em>) en enseignement de l’Université du Salvador. Il poursuit ensuite son parcours au département de danse de l’Université Paris 8, où il obtient un baccalauréat en danse (Licence),
-puis une maîtrise en danse (Master)
+          Il est titulaire d’un D.E.C. en danse-interprétation et d’un baccalauréat (<em>Licenciado</em>) en composition chorégraphique de l’Institut universitaire national des arts (IUNA), en Argentine. Son mémoire de fin d’études, <em>Le rôle du chorégraphe aujourd’hui</em>, obtient la note maximale de 10/10, décernée à l’unanimité du jury. Il est également titulaire d’un post-baccalauréat (<em>Profesor</em>) en enseignement de l’Université du Salvador. Il poursuit ensuite son parcours au département de danse de l’Université Paris 8, où il obtient un baccalauréat en danse (Licence), puis une maîtrise en danse (Master).
+        </p>
 
         <p>
           Son mémoire de master, <a href="https://www.danse.univ-paris8.fr/diplome.php?di_id=2&amp;sorting=ANNEE" target="_blank" rel="noopener noreferrer"><em>Le fantôme du chorégraphe dans deux versions du Spectre de la rose</em></a>, dirigé par Christine Roquet, obtient la mention « très bien », la plus haute mention, et figure parmi les mémoires de recherche publiés par le département de danse de l’Université Paris 8. En 2020, il obtient un diplôme en notation du mouvement Benesh au Conservatoire national supérieur de musique et de danse de Paris. Son projet de notation porte sur <em>La Belle au bois dormant</em> (<em>Le Mariage d’Aurore</em>, acte III), dans la version de Rudolf Noureev, tandis que son projet de transmission porte sur <em>Napoli</em> d’August Bournonville (acte III, pas de six, deuxième variation masculine).
@@ -440,10 +489,12 @@ puis une maîtrise en danse (Master)
       </div>
     </section>
 
-
-    
-
     <section id="contact" class="contact-section">
+      <svg class="contact-lines" viewBox="0 0 220 170" aria-hidden="true" focusable="false">
+        <path class="ballet-main" d="M192 8c-31 16-54 40-69 71-13 27-26 58-58 74-16 8-36 11-55 7" />
+        <path class="ballet-soft" d="M212 48c-30 9-55 23-74 43-20 21-34 48-64 60" />
+      </svg>
+
       <div class="container">
         <h2 class="section-title">Contact</h2>
 
