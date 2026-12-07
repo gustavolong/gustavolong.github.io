@@ -405,16 +405,22 @@
       display: none !important;
     }
   
-    /* Dessins linéaires : arabesque, attitude et port de bras. */
-    .dance-figure { position: absolute; pointer-events: none; width: min(15vw, 185px); height: auto; opacity: .65; }
-    .dance-figure g { fill: none; stroke: #617478; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    /* Courbes abstraites inspirées du mouvement. */
+    .dance-flow { position: absolute; pointer-events: none; width: min(15vw, 185px); height: auto; opacity: .65; }
+    .dance-flow path { fill: none; stroke: #617478; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
     .intro-lines, .bio-lines, .contact-lines { right: 12px; }
     .intro-lines-left, .bio-lines-left, .contact-lines-left { left: 12px; transform: scaleX(-1); }
     .intro, .section, .contact-section { overflow: hidden; }
     .dance-divider { width: calc(100% - 32px); max-width: 900px; margin: 0 auto; height: 24px; }
     .dance-divider svg { display: block; width: 100%; height: 24px; fill: none; stroke: #617478; stroke-width: .9; opacity: .55; }
-    @media (max-width: 1250px) { .dance-figure { opacity: .16; width: 110px; } }
-    @media (max-width: 620px) { .dance-figure { opacity: .11; width: 80px; } .dance-divider { height: 18px; } .dance-divider svg { height: 18px; } }
+    @media (max-width: 1250px) { .dance-flow { opacity: .16; width: 110px; } }
+    @media (max-width: 620px) { .dance-flow { opacity: .11; width: 80px; } .dance-divider { height: 18px; } .dance-divider svg { height: 18px; } }
+    /* Garder les courbes dans les marges, sans gêner la lecture. */
+    .dance-flow { width: min(180px, max(0px, calc((100vw - 940px) / 2))); height: auto; opacity: .38; }
+    .dance-flow path { stroke-width: 1.15; vector-effect: non-scaling-stroke; }
+    .dance-flow path:nth-child(2) { opacity: .65; }
+    .dance-flow path:nth-child(3) { opacity: .42; }
+    @media (max-width: 1050px) { .dance-flow { display: none; } }
   </style>
 
   <script
@@ -438,8 +444,8 @@
 
   <main id="top">
     <section class="intro">
-      <svg class="intro-lines dance-figure" viewBox="0 0 200 210" aria-hidden="true" focusable="false"><g><circle cx="85" cy="30" r="10"/><path d="M85 40 Q78 61 91 85 Q99 98 95 111 M83 49 Q60 42 39 25 Q24 13 10 16 M84 51 Q111 58 139 37 Q151 27 164 13 M95 111 Q83 145 82 185 L88 198 L78 199 M95 111 Q128 91 150 70 L180 53 L192 53"/></g></svg>
-      <svg class="intro-lines-left dance-figure" viewBox="0 0 200 210" aria-hidden="true" focusable="false"><g><circle cx="88" cy="37" r="10"/><path d="M88 47 Q76 68 87 94 L91 111 M83 54 Q55 49 45 27 Q42 12 65 8 M87 54 Q115 41 117 20 Q115 8 98 5 M91 111 Q76 143 80 185 L84 198 L75 198 M91 111 Q124 128 142 107 Q151 92 137 74 L129 67"/></g></svg>
+      <svg class="intro-lines dance-flow" viewBox="0 0 220 280" aria-hidden="true" focusable="false"><path d="M185 -10 C70 30 200 82 106 138 S35 204 5 250"/><path d="M210 -8 C95 38 218 91 124 150 S57 214 28 252"/><path d="M158 -10 C48 27 174 76 83 129 S17 195 -14 239"/></svg>
+      <svg class="intro-lines-left dance-flow" viewBox="0 0 220 280" aria-hidden="true" focusable="false"><path d="M185 -10 C70 30 200 82 106 138 S35 204 5 250"/><path d="M210 -8 C95 38 218 91 124 150 S57 214 28 252"/><path d="M158 -10 C48 27 174 76 83 129 S17 195 -14 239"/></svg>
 
       <div class="container">
         <p class="location">Montréal · Québec</p>
@@ -504,8 +510,8 @@
 
     <div class="dance-divider" aria-hidden="true"><svg viewBox="0 0 900 30" preserveAspectRatio="none" focusable="false"><path d="M0 15 H325 Q385 15 425 7 Q450 1 475 15 Q500 29 525 23 Q565 15 620 15 H900"/><path d="M325 15 Q385 15 425 23 Q450 29 475 15 Q500 1 525 7 Q565 15 620 15"/></svg></div>
     <section id="biographie" class="section">
-      <svg class="bio-lines dance-figure" viewBox="0 0 200 210" aria-hidden="true" focusable="false"><g><circle cx="89" cy="35" r="10"/><path d="M89 45 Q91 74 85 101 L88 111 M89 53 Q64 63 40 49 Q23 41 9 24 M90 53 Q117 67 141 48 Q153 36 164 19 M88 111 Q68 146 39 174 L24 183 L34 184 M88 111 Q110 145 137 175 L150 184 L141 185"/></g></svg>
-      <svg class="bio-lines-left dance-figure" viewBox="0 0 200 210" aria-hidden="true" focusable="false"><g><circle cx="85" cy="30" r="10"/><path d="M85 40 Q78 61 91 85 Q99 98 95 111 M83 49 Q60 42 39 25 Q24 13 10 16 M84 51 Q111 58 139 37 Q151 27 164 13 M95 111 Q83 145 82 185 L88 198 L78 199 M95 111 Q128 91 150 70 L180 53 L192 53"/></g></svg>
+      <svg class="bio-lines dance-flow" viewBox="0 0 220 280" aria-hidden="true" focusable="false"><path d="M174 -15 C30 44 175 96 90 164 S20 232 54 290"/><path d="M197 -15 C53 44 198 96 113 164 S43 232 77 290"/><path d="M151 -15 C7 44 152 96 67 164 S-3 232 31 290"/></svg>
+      <svg class="bio-lines-left dance-flow" viewBox="0 0 220 280" aria-hidden="true" focusable="false"><path d="M174 -15 C30 44 175 96 90 164 S20 232 54 290"/><path d="M197 -15 C53 44 198 96 113 164 S43 232 77 290"/><path d="M151 -15 C7 44 152 96 67 164 S-3 232 31 290"/></svg>
 
       <div class="container bio">
         <h2 class="section-title">Biographie</h2>
@@ -538,8 +544,8 @@
 
     <div class="dance-divider" aria-hidden="true"><svg viewBox="0 0 900 30" preserveAspectRatio="none" focusable="false"><path d="M0 15 H325 Q385 15 425 7 Q450 1 475 15 Q500 29 525 23 Q565 15 620 15 H900"/><path d="M325 15 Q385 15 425 23 Q450 29 475 15 Q500 1 525 7 Q565 15 620 15"/></svg></div>
     <section id="contact" class="contact-section">
-      <svg class="contact-lines dance-figure" viewBox="0 0 200 210" aria-hidden="true" focusable="false"><g><circle cx="88" cy="37" r="10"/><path d="M88 47 Q76 68 87 94 L91 111 M83 54 Q55 49 45 27 Q42 12 65 8 M87 54 Q115 41 117 20 Q115 8 98 5 M91 111 Q76 143 80 185 L84 198 L75 198 M91 111 Q124 128 142 107 Q151 92 137 74 L129 67"/></g></svg>
-      <svg class="contact-lines-left dance-figure" viewBox="0 0 200 210" aria-hidden="true" focusable="false"><g><circle cx="89" cy="35" r="10"/><path d="M89 45 Q91 74 85 101 L88 111 M89 53 Q64 63 40 49 Q23 41 9 24 M90 53 Q117 67 141 48 Q153 36 164 19 M88 111 Q68 146 39 174 L24 183 L34 184 M88 111 Q110 145 137 175 L150 184 L141 185"/></g></svg>
+      <svg class="contact-lines dance-flow" viewBox="0 0 220 280" aria-hidden="true" focusable="false"><path d="M195 -10 C180 62 14 61 48 144 S188 210 98 290"/><path d="M218 -10 C203 62 37 61 71 144 S211 210 121 290"/><path d="M172 -10 C157 62 -9 61 25 144 S165 210 75 290"/></svg>
+      <svg class="contact-lines-left dance-flow" viewBox="0 0 220 280" aria-hidden="true" focusable="false"><path d="M195 -10 C180 62 14 61 48 144 S188 210 98 290"/><path d="M218 -10 C203 62 37 61 71 144 S211 210 121 290"/><path d="M172 -10 C157 62 -9 61 25 144 S165 210 75 290"/></svg>
 
       <div class="container">
         <h2 class="section-title">Contact</h2>
